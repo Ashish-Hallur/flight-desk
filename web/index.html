@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flight Desk · Travel Operations</title>
+<link rel="stylesheet" href="/app.css"><link rel="icon" href="/plane.svg">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="new" viewBox="0 0 24 24"><path fill="#fff" d="M4 2h11l5 5v15H4Z"/><path d="M15 2v6h5M8 14h8m-4-4v8"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path fill="#ffd358" stroke="#976113" d="m12 1 3.4 7 7.5 1.1-5.5 5.4 1.3 7.6-6.7-3.6-6.8 3.6 1.3-7.6L1 9l7.5-1Z"/></symbol>
+<symbol id="copyIcon" viewBox="0 0 24 24"><path fill="#aac8ec" d="M2 2h14v16H2z"/><path fill="#fff" d="M8 7h14v15H8z"/><path d="M11 11h8m-8 4h8m-8 4h5"/></symbol>
+<symbol id="swap" viewBox="0 0 24 24"><path d="M3 8h18l-5-5M21 16H3l5 5"/></symbol>
+<symbol id="arrowIcon" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path fill="#519b36" stroke="#34752b" d="M12 1 22 4v7q0 8-10 12Q2 19 2 11V4Z"/><path stroke="white" d="m6 12 4 4 8-9"/></symbol>
+</svg>
+<main id="desk">
+<header><img src="/plane.svg" width="26" height="26" alt="">Flight Desk<span class="flex"></span>
+<button id="help" aria-label="How it works" title="How it works">?</button>
+<button id="expand" aria-label="Expand window" title="Expand or restore window"><span></span></button>
+</header>
+<nav aria-label="Trip tools">
+<button id="reset"><svg><use href="#new"/></svg>New trip</button>
+<button id="demo"><svg><use href="#star"/></svg>Try JFK → SFO</button>
+<i></i><button id="copy" disabled><svg><use href="#copyIcon"/></svg>Copy briefing</button>
+<span class="flex"></span><span class="model"><b id="lamp"></b><span id="engine" role="status">Starting local AI…</span></span>
+</nav>
+<section class="mast">
+<div><p>TRAVEL OPERATIONS</p><h1>Flight Desk</h1>
+<span>Screen U.S. trips for weather and airport disruptions.</span></div>
+</section>
+<div class="work">
+<form id="trip" novalidate>
+<h2>Trip details</h2>
+<div class="fields">
+<div class="airport"><label for="origin">From</label><input id="origin" name="origin" placeholder="JFK" maxlength="4" required autocomplete="off" spellcheck="false" aria-describedby="fromInfo"><small id="fromInfo">IATA or ICAO code</small></div>
+<button type="button" id="swapBtn" title="Swap airports" aria-label="Swap airports"><svg><use href="#swap"/></svg></button>
+<div class="airport"><label for="destination">To</label><input id="destination" name="destination" placeholder="SFO" maxlength="4" required autocomplete="off" spellcheck="false" aria-describedby="toInfo"><small id="toInfo">IATA or ICAO code</small></div>
+<div class="date"><label for="date">Departure date</label><input type="date" id="date" name="date" required><small id="dateInfo">Today through six days ahead</small></div>
+</div>
+<details id="timing"><summary>Local flight times <span>Optional</span></summary>
+<div class="times"><div><label for="departure">Departure time</label><input id="departure" type="time" name="departure"><small id="depZone"></small></div>
+<div><label for="arrival">Arrival time</label><input id="arrival" type="time" name="arrival"><small id="arrZone"></small></div>
+<label class="check"><input id="nextDay" type="checkbox"> Next day arrival</label></div>
+</details>
+<div class="actions"><span>Leave times blank for a day-level assessment.</span>
+<button class="primary" id="go" type="submit">Assess trip <svg><use href="#arrowIcon"/></svg></button></div>
+</form>
+<div id="message" role="alert" hidden></div>
+<div id="progress" role="status" hidden><progress></progress> <span></span></div>
+<section id="results" hidden tabindex="-1"></section>
+<section id="welcome">
+<div class="intro"><strong>Available sources</strong><span>Live checks run when you assess a trip.</span></div>
+<div class="providers">
+<div><svg viewBox="0 0 42 42"><circle cx="26" cy="15" r="10" fill="#ffd452" stroke="#c5871d"/><path fill="white" d="M10 35a8 8 0 0 1 0-16 10 10 0 0 1 20 3 7 7 0 1 1 2 13z"/></svg><div><b>Hourly weather</b><small>National Weather Service</small></div></div>
+<div><svg viewBox="0 0 42 42"><path d="M10 38V5M4 38h13"/><path fill="#f37e41" d="m11 7 28 8v6l-28 3z"/><path fill="#fff" d="m17 9 6 1.5V23l-6 .4zm11 3 5 1v8.5l-5 .7z"/></svg><div><b>Terminal forecasts</b><small>Aviation Weather Center</small></div></div>
+<div><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="18" fill="#e3f3dd"/><circle cx="21" cy="21" r="11"/><path d="M21 3v36M3 21h36" opacity=".45"/><path d="M21 21 33 8" stroke="#358727" stroke-width="3"/><circle fill="#38811f" cx="14" cy="26" r="2"/></svg><div><b>Airport status</b><small>FAA National Airspace System</small></div></div>
+</div>
+</section>
+</div>
+<footer><span id="state">Ready</span><span class="flex"></span><span>Airport-level screening</span><span id="clock"></span></footer>
+</main>
+<dialog id="about"><h2>How Flight Desk works</h2>
+<p>Use U.S. airport codes and the departure airport’s local date. A time checks one hour either side. Without a time we check the local day. Elapsed periods are excluded.</p>
+<p>We look for hazardous weather, visibility below 3 miles, ceilings below 1,000 ft, gusts of at least 30 kt and relevant FAA programs. Temporary forecasts are conditional. The FAA feed is a current snapshot.</p>
+<p>Local Qwen ranks matched findings and recommends a next step. If it cannot run, the evidence and screening rules still work.</p>
+<p>These are airport conditions. Confirm your specific flight with the airline. Connections, en-route conditions and booking changes are outside this check.</p>
+<form method="dialog"><button class="primary">Close</button></form></dialog>
+</body></html>

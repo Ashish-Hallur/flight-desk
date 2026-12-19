@@ -1,0 +1,17 @@
+{
+  "python": [
+    "https://www.python.org/ftp/python/3.14.6/python-3.14.6-embed-amd64.zip",
+    12570832,
+    "df901e84a896ff1ee720ad03377e0c8d8c2244fda79808aeeaff6316df1cb75c"
+  ],
+  "llama": [
+    "https://github.com/ggml-org/llama.cpp/releases/download/b13264/llama-b13264-bin-win-cpu-x64.zip",
+    27232410,
+    "6ffd02e331a9b7fee5d62b7159daeffd1952c350b569a7c9c53c904cf9c5ec1f"
+  ],
+  "model": [
+    "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/9217f5db79a29953eb74d5343926648285ec7e67/qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    491400032,
+    "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
+  ]
+}

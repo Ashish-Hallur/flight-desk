@@ -1,0 +1,5 @@
+.runtime/
+.work/
+__pycache__/
+*.zip
+!data/zones.zip
